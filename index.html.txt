@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taltoli Ideal School | Smart Campus</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth}
+body{background:#f4f7fb;color:#333}
+header{background:linear-gradient(135deg,#0d47a1,#1976d2);color:#fff;padding:15px 0;text-align:center;position:fixed;width:100%;top:0;z-index:1000}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-size:14px}
+nav a:hover{text-decoration:underline}
+.hero{height:100vh;background:url('https://images.unsplash.com/photo-1588072432836-e10032774350') no-repeat center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white}
+.hero-box{background:rgba(0,0,0,0.65);padding:40px;border-radius:15px}
+.btn{display:inline-block;margin-top:15px;padding:10px 20px;background:#ff9800;color:#fff;border-radius:25px;text-decoration:none;cursor:pointer;border:none}
+section{padding:100px 20px 60px;max-width:1200px;margin:auto}
+h2{text-align:center;margin-bottom:30px;color:#0d47a1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,0.1)}
+input,textarea,select{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc}
+button{padding:10px 15px;background:#1565c0;color:#fff;border:none;border-radius:8px;cursor:pointer}
+button:hover{background:#0d47a1}
+.notice{background:#fff3cd;padding:10px;border-radius:8px;margin:10px 0}
+footer{background:#0d47a1;color:#fff;text-align:center;padding:20px;margin-top:40px}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center}
+.modal-content{background:#fff;padding:30px;border-radius:10px;width:90%;max-width:500px}
+.close{float:right;cursor:pointer;font-size:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Taltoli Ideal School</h1>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#teachers">Teachers</a>
+<a href="#notice">Notice</a>
+<a href="#result">Result</a>
+<a onclick="openAdmission()">Admission</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div class="hero-box" data-aos="zoom-in">
+<h2>Smart Digital School Platform</h2>
+<p>Online Admission | Result Portal | Smart Notice Board</p>
+<button class="btn" onclick="openAdmission()">Apply Now</button>
+</div>
+</div>
+
+<section id="about">
+<h2 data-aos="fade-up">About School</h2>
+<p style="text-align:center;max-width:800px;margin:auto">We provide modern education system with digital management and smart academic tracking.</p>
+</section>
+
+<section id="teachers">
+<h2 data-aos="fade-up">Our Teachers</h2>
+<div class="grid">
+<div class="card"><h3>Mr. Rahman</h3><p>Head Teacher - English</p></div>
+<div class="card"><h3>Ms. Sultana</h3><p>Mathematics Teacher</p></div>
+<div class="card"><h3>Mr. Karim</h3><p>Science Teacher</p></div>
+</div>
+</section>
+
+<section id="notice">
+<h2 data-aos="fade-up">Notice Board</h2>
+<div id="noticeList"></div>
+<input type="text" id="newNotice" placeholder="Write new notice">
+<button onclick="addNotice()">Add Notice</button>
+</section>
+
+<section id="result">
+<h2 data-aos="fade-up">Student Result Portal</h2>
+<input type="text" id="roll" placeholder="Enter Roll Number">
+<button onclick="checkResult()">Check Result</button>
+<div id="resultOutput" style="margin-top:15px"></div>
+</section>
+
+<!-- Admission Modal -->
+<div class="modal" id="admissionModal">
+<div class="modal-content">
+<span class="close" onclick="closeAdmission()">&times;</span>
+<h3>Online Admission Form</h3>
+<form onsubmit="submitAdmission(event)">
+<input type="text" placeholder="Student Name" required>
+<input type="text" placeholder="Father Name" required>
+<select required>
+<option value="">Select Class</option>
+<option>Class 1</option>
+<option>Class 2</option>
+<option>Class 3</option>
+</select>
+<input type="tel" placeholder="Guardian Phone" required>
+<button type="submit">Submit Application</button>
+</form>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Taltoli Ideal School | Smart Campus System</p>
+</footer>
+
+<script>
+AOS.init({duration:1000});
+
+// Notice System
+function addNotice(){
+let text=document.getElementById('newNotice').value;
+if(text.trim()==='') return;
+let div=document.createElement('div');
+div.className='notice';
+div.innerText=text;
+document.getElementById('noticeList').prepend(div);
+document.getElementById('newNotice').value='';
+}
+
+// Result System (Demo Database)
+const results={"101":"A+","102":"A","103":"B+"};
+function checkResult(){
+let roll=document.getElementById('roll').value;
+let output=document.getElementById('resultOutput');
+if(results[roll]){
+output.innerHTML="<div class='card'>Result: "+results[roll]+"</div>";
+}else{
+output.innerHTML="<div class='card'>No Result Found</div>";
+}
+}
+
+// Admission Modal
+function openAdmission(){document.getElementById('admissionModal').style.display='flex';}
+function closeAdmission(){document.getElementById('admissionModal').style.display='none';}
+function submitAdmission(e){
+e.preventDefault();
+alert('Application Submitted Successfully!');
+closeAdmission();
+}
+
+window.onclick=function(e){
+let modal=document.getElementById('admissionModal');
+if(e.target==modal){modal.style.display='none';}
+}
+</script>
+
+</body>
+</html>
